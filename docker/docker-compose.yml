@@ -126,7 +126,7 @@ services:
       - data:/var/lib/pgsql/data
 
   pdf:
-    image: bcgovimages/weasyprint
+    image: ghcr.io/bcgov/weasyprint:70.0.0
     ports:
       - 8083:5001
 
