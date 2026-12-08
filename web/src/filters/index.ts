@@ -4,7 +4,7 @@ import moment from 'moment-timezone';
 
 import * as _ from 'underscore';
 
-// import bootstrapCss from "!!raw-loader!@/styles/bootstrapCSS.css";
+ import bootstrapCss from "!!raw-loader!@/styles/bootstrapCSS.css";
 
 Vue.filter('truncate-text', function (text, stop: number, crumbs?) {
 	if(text){
@@ -283,7 +283,7 @@ Vue.filter('printPdf', function(html, pageFooterLeft, pageFooterRight){
 		<head>		
 		<meta charset="UTF-8">
 		<title>Court Interpreter Scheduling</title>`+
-		`<style>`+
+		`<style>`+ bootstrapCss +
 			`@page {
 				size: 8.5in 11in !important;
 				margin: 1.1in 0.4in 0.9in 0.4in !important;
@@ -316,7 +316,7 @@ Vue.filter('printPdf', function(html, pageFooterLeft, pageFooterRight){
 				.print-block{
 					page-break-inside: avoid;
 				}
-			}`+ //bootstrapCss+
+			}`+
 			`@page label{font-size: 9pt;}
 			.container {				
 				padding: 0 !important; 
