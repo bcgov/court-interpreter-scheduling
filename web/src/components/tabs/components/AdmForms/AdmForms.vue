@@ -459,7 +459,17 @@ export default class AdmForms extends Vue {
         const bottomLeftText = `" ADM 322 ";`;
         const bottomRightText = `" "`;
         const url = '/adm/pdf?email='+(email?'true':'false')
-        const pdfhtml = Vue.filter('printPdf')(el.innerHTML, bottomLeftText, bottomRightText );
+        // The preview inputs are disabled in the browser; make only the PDF copy editable.
+        const pdfContent = el.cloneNode(true) as HTMLElement;
+        pdfContent.querySelectorAll('input[id^="interactive-text-"]').forEach((element) => {
+            const input = element as HTMLInputElement;
+            input.disabled = false;
+            input.name = input.id;
+            input.value = input.getAttribute('alt') || '';
+            input.setAttribute('value', input.value);
+            input.classList.add('pdf-editable');
+        });
+        const pdfhtml = Vue.filter('printPdf')(pdfContent.innerHTML, bottomLeftText, bottomRightText );
 
         const body = {
             'html':pdfhtml,
