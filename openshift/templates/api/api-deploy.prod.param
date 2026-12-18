@@ -47,4 +47,3 @@ CPU_REQUEST=250m
 # CHES_EMAIL_URL=
 # CHES_AUTH_URL=
 # APP_NAME=court-interpreter-scheduling
-# ADM_RECIPIENT_EMAILS=

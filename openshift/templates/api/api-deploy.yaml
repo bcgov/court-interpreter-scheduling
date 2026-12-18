@@ -67,7 +67,6 @@ objects:
         role: ${ROLE}
       name: ${NAME}
     stringData:
-      ADM_RECIPIENT_EMAILS: ${ADM_RECIPIENT_EMAILS}
       CHES_AUTH_URL: ${CHES_AUTH_URL}
       CHES_EMAIL_URL: ${CHES_EMAIL_URL}
       DATA_SECURITY_KEY: ${DATA_SECURITY_KEY}
@@ -260,11 +259,6 @@ objects:
                       name: ${NAME}
                 - name: PDF_SERVICE_URL
                   value: ${PDF_SERVICE_URL}
-                - name: ADM_RECIPIENT_EMAILS
-                  valueFrom:
-                    secretKeyRef:
-                      key: ADM_RECIPIENT_EMAILS
-                      name: ${NAME}
                 - name: DATA_SECURITY_KEY
                   valueFrom:
                     secretKeyRef:
@@ -550,11 +544,6 @@ parameters:
     name: DB_SERVICE_PORT
     required: false
     value: '5432'
-  - description: Admin Recipient Emails
-    displayName: Admin Recipient Emails
-    name: ADM_RECIPIENT_EMAILS
-    required: false
-    value: marzieh.mehrnejad@quartech.com
   - description: JC Interface API File URL
     displayName: JC Interface API File URL
     name: JC_INTERFACE_API_FILE_URL
