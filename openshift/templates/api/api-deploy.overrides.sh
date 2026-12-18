@@ -47,7 +47,6 @@ if createOperation; then
   readParameter "EMAIL_SERVICE_CLIENT_ID - Please provide it" EMAIL_SERVICE_CLIENT_ID "" "false"
   readParameter "EMAIL_SERVICE_CLIENT_SECRET - Please provide it" EMAIL_SERVICE_CLIENT_SECRET "" "false"
   readParameter "RECIPIENT_EMAILS - Please provide it" RECIPIENT_EMAILS "" "false"
-  readParameter "ADM_RECIPIENT_EMAILS - Please provide it" ADM_RECIPIENT_EMAILS "" "false"
   readParameter "JWT_SECRET_KEY - Please provide it" JWT_SECRET_KEY "" "false"
 else
   # Secrets are removed from the configurations during update operations ...
@@ -82,7 +81,6 @@ else
   writeParameter "EMAIL_SERVICE_CLIENT_ID" "prompt_skipped" "false"
   writeParameter "EMAIL_SERVICE_CLIENT_SECRET" "prompt_skipped" "false"
   writeParameter "RECIPIENT_EMAILS" "prompt_skipped" "false"
-  writeParameter "ADM_RECIPIENT_EMAILS" "prompt_skipped" "false"
   writeParameter "JWT_SECRET_KEY" "prompt_skipped" "false"
 
 fi
