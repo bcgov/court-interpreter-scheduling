@@ -1,9 +1,14 @@
 <template>
     <div v-if="dataReady" class="mt-2">
         <div v-for="slicedRecord,inx in slicedRecords" :key="'tbl-cont-'+inx" :class="inx>0? 'margintop0p5':''"> 
-            <table  class="print-block flexsize border border-dark m-0 p-0">
-                <tr style="font-size:12pt; " class="m-0 p-0">
-                    <td class="m-0 p-0" colspan="13"><div class="ml-1 font-weight-bold">3 Record <span v-if="inx>0">(continued)</span></div></td>                        
+            <table  class="print-block flexsize border border-dark m-0 p-0" :class="{'pdf-record-first': inx === 0}">
+                <!-- Caption is not repeated when the first table breaks across pages, so the title is not duplicated -->
+                <caption v-if="inx===0" class="pdf-record-title p-0">
+                    <div class="ml-1 font-weight-bold" style="font-size:12pt; color:#000;">3 Record</div>
+                </caption>
+                <thead>
+                <tr v-if="inx>0" style="font-size:12pt; " class="m-0 p-0">
+                    <td class="m-0 p-0" colspan="13"><div class="ml-1 font-weight-bold">3 Record (continued)</div></td>                        
                 </tr> 
                 
                 <tr style="font-size:7pt; background-color:#EEE;" class="m-0 p-0" >
@@ -21,6 +26,7 @@
                     <td style="width:11%;" class="text-center"><b class="">Approver's</b><div class="mt-0"><b>Initials</b></div></td>                        
                     <td style="width:0.5%;"/> 
                 </tr>
+                </thead>
                 
                 <tbody v-for="record,indx in slicedRecord" :key="'record-table-'+indx">
                     <tr style="line-height:0.25rem; height:0.25rem;" ><td class="text-white">.</td></tr>                        
@@ -168,7 +174,7 @@ export default class Record extends Vue {
         this.records = _.sortBy(this.records,'date')       
 
 
-        const pageCapacity=[40, 52]        
+        const pageCapacity=[39, 52]        
         let pageNum=0
         let pageItem = 5 // per page
         const slicedRecords = []
